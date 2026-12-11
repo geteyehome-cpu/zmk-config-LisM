@@ -40,84 +40,65 @@
     runtime_combo_defaults {
         compatible = "cormoran,runtime-combo-defaults";
 
-        combo_df {
-            display-name = "lparen";
-            timeout-ms = <50>;
-            key-positions = <12 13>;
-            bindings = <&kp LEFT_PARENTHESIS>;
-            layers = <0>;
+        combo_0 {
+            display-name = "Ctrl + Shift + 8";
+            key-positions = <26 27>;
+            bindings = <&kp RS(RC(N8))>;
+            layers = <5>;
         };
 
-        combo_sd {
-            display-name = "lbracket";
-            timeout-ms = <50>;
-            key-positions = <11 12>;
-            bindings = <&kp LEFT_BRACKET>;
-            layers = <0>;
-        };
-
-        combo_sa {
-            display-name = "lbrace";
-            timeout-ms = <50>;
-            key-positions = <11 10>;
-            bindings = <&kp LEFT_BRACE>;
-            layers = <0>;
-        };
-
-        combo_jk {
-            display-name = "rparen";
-            timeout-ms = <50>;
+        combo_1 {
+            display-name = "Ctrl + Shift + 7";
             key-positions = <16 17>;
-            bindings = <&kp RIGHT_PARENTHESIS>;
-            layers = <0>;
+            bindings = <&kp RS(RC(N7))>;
+            layers = <5>;
         };
 
-        combo_kl {
-            display-name = "rbracket";
-            timeout-ms = <50>;
-            key-positions = <17 18>;
-            bindings = <&kp RIGHT_BRACKET>;
-            layers = <0>;
+        combo_2 {
+            display-name = "Ctrl + 4";
+            key-positions = <3 4>;
+            bindings = <&kp LC(N4)>;
+            layers = <1>;
         };
 
-        combo_l_semicolon {
-            display-name = "rbrace";
-            timeout-ms = <50>;
-            key-positions = <18 19>;
-            bindings = <&kp RIGHT_BRACE>;
-            layers = <0>;
+        combo_3 {
+            display-name = "Ctrl + 5";
+            key-positions = <13 14>;
+            bindings = <&kp LC(N5)>;
+            layers = <1>;
         };
 
-        combo_ui {
-            display-name = "minus";
-            timeout-ms = <50>;
+        combo_4 {
+            display-name = "Ctrl + Shift + 6";
             key-positions = <6 7>;
-            bindings = <&kp MINUS>;
-            layers = <0>;
+            bindings = <&kp RS(RC(N6))>;
+            layers = <5>;
         };
 
-        combo_io {
-            display-name = "plus";
-            timeout-ms = <50>;
+        combo_5 {
+            display-name = "Ctrl + Shift  + _";
             key-positions = <7 8>;
-            bindings = <&kp PLUS>;
-            layers = <0>;
+            bindings = <&kp RS(RC(INT1))>;
+            layers = <5>;
         };
 
-        combo_we {
-            display-name = "equal";
-            timeout-ms = <50>;
-            key-positions = <1 2>;
-            bindings = <&kp EQUAL>;
-            layers = <0>;
+        combo_6 {
+            display-name = "Vol+";
+            key-positions = <5 6>;
+            bindings = <&kp C_VOL_UP>;
         };
 
+        combo_7 {
+            display-name = "Vol-";
+            key-positions = <25 26>;
+            bindings = <&kp C_VOL_DN>;
+            layers = <0>;
+        };
     };
 
     /*
-     * Q / 2 taps Esc and the emoji panel macro are runtime defaults (made on first start), so they can be
-     * edited in 4mple Keeb Studio / DYA Studio. On a keyboard with no tap dances / macros yet they become
-     * &rtd 0 and &rmacro 0.
+     * Runtime defaults, editable in 4mple Keeb Studio. Slots are assigned in creation order:
+     * on a keyboard with no macros yet they become &rmacro 0 and &rmacro 1.
      */
     q_esc_default {
         compatible = "lism,runtime-tapdance-default";
@@ -125,10 +106,16 @@
         bindings = <&kp Q>, <&kp ESC>;
     };
 
-    emoji_default {
+    macro_0_default {
         compatible = "cormoran,runtime-macro-default";
-        macro-name = "emoji";
-        bindings = <&macro_press &kp CAPSLOCK>, <&macro_tap &kp E>, <&macro_release &kp CAPSLOCK>;
+        macro-name = "Excle_Auto-AjustRow";
+        bindings = <&macro_tap &kp LALT &kp H &kp O &kp A>;
+    };
+
+    macro_1_default {
+        compatible = "cormoran,runtime-macro-default";
+        macro-name = "Excle_Auto-AjustColumn";
+        bindings = <&macro_tap &kp LALT &kp H &kp O &kp I>;
     };
 
     behaviors {
@@ -180,11 +167,11 @@
         default_layer {
             display-name = "Default Layer";
             bindings = <
-                &rtd 0           &kp W              &kp E                 &kp R                   &kp T                                                  &kp Y          &kp U            &kp I              &kp O               &kp P
-                &kp A            &mt LALT S         &mt LSHIFT D          &mt LGUI F              &mt LCTRL G                                            &mt RCTRL H    &mt RGUI J       &mt RSHIFT K       &mt RALT L          &lt 3 SEMICOLON
-                &kp Z            &kp X              &kp C                 &kp V                   &kp B                                                  &kp N          &kp M            &kp COMMA          &kp DOT             &kp SLASH
-                &lt 4 DELETE     &tog 1             &lt 1 TAB             &msc SCRL_UP            &lt 2 SPACE       &lt 3 ESC           &lt 3 BACKSPACE  &lt 2 ENTER    &msc SCRL_UP     &kp F7             &kp F10             &lt 4 F12 
-                                                    &msc SCRL_LEFT        &msc SCRL_DOWN          &msc SCRL_RIGHT                                        &msc SCRL_LEFT &msc SCRL_DOWN   &msc SCRL_RIGHT
+                &kp Q  &lt 5 W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 3 I  &lt 2 O  &kp P
+                &lt 1 A  &kp S  &mt LSHIFT D  &mt LALT F  &mt LCTRL G  &mt RCTRL H  &mt RALT J  &mt RSHIFT K  &lt 1 L  &kp MINUS
+                &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH
+                &lt 4 TAB  &kp SQT  &kp SEMICOLON  &msc 0x00000064  &lt 2 SPACE  &lt 3 GRAVE  &kp BACKSPACE  &lt 5 ENTER  &none  &none  &kp RGUI  &lt 4 RS(INT1)
+                &msc 0xFF9C0000  &msc 0x0000FF9C  &msc 0x00640000  &none  &none  &none
             >;
             sensor-bindings = <&rsr_scrl &rsr_scrl>;
         };
@@ -192,11 +179,11 @@
         layer_1 {
             display-name = "Mouse Layer";
             bindings = <
-                &trans           &trans             &trans                &trans                  &trans                                                 &kp SPACE      &kp RG(LEFT)     &kp RG(RIGHT)      &mkp MB3            &trans
-                &mkp MB5         &trans             &trans                &trans                  &trans                                                 &kp LG(UP)     &mkp MB1         &mkp MB2           &msc SCRL_UP        &msc SCRL_DOWN
-                &mkp MB4         &trans             &trans                &trans                  &trans                                                 &kp LG(DOWN)   &kp LEFT         &kp UP             &kp RIGHT           &trans
-                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans         &trans           &kp DOWN           &trans              &kp LG(W)
-                                                    &trans                &trans                  &trans                                                 &trans         &trans           &trans
+                &kp LS(LC(X))  &kp LA(Q)  &kp LC(V)  &kp LC(C)  &kp LC(N1)  &kp LC(W)  &kp RC(PAGE_UP)  &kp RC(PAGE_DOWN)  &kp RC(SPACE)  &kp LS(SPACE)
+                &kp LCTRL  &trans  &kp LS(LC(N2))  &kp LS(LC(N1))  &kp LC(N2)  &mkp MB3  &mkp MB1  &mkp MB2  &kp RCTRL  &kp RC(T)
+                &trans  &trans  &kp LA(PAGE_UP)  &kp LA(PAGE_DOWN)  &kp LC(N3)  &kp RS(RC(M))  &mkp MB4  &mkp MB5  &trans  &kp LS(LC(O))
+                &rmacro 0  &rmacro 1  &kp LA(LS(MINUS))  &kp LS(UP)  &kp LS(HOME)  &kp LS(END)  &kp RA(RC(LEFT))  &kp RA(RC(RIGHT))  &trans  &trans  &trans  &kp RA(RC(DELETE))
+                &kp LS(LEFT)  &kp LS(DOWN)  &kp LS(RIGHT)  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_trans &rsr_trans>;
         };
@@ -204,23 +191,23 @@
         layer_2 {
             display-name = "Number Layer";
             bindings = <
-                &trans           &kp NUMBER_7       &kp NUMBER_8          &kp NUMBER_9            &kp EQUAL                                              &kp F1         &kp F2           &kp F7             &kp F10             &kp RSHIFT
-                &kp ASTERISK     &mt LALT NUMBER_4  &mt LSHIFT NUMBER_5   &mt LGUI NUMBER_6       &mt LCTRL MINUS                                        &mkp MB1       &kp LEFT         &kp UP             &kp RIGHT           &kp RGUI
-                &kp SLASH        &kp NUMBER_1       &kp NUMBER_2          &kp NUMBER_3            &kp PLUS                                               &mkp MB2       &none            &kp DOWN           &none               &kp RALT
-                &trans           &kp DOT            &kp NUMBER_0          &kp UP                  &kp LANG2         &trans              &trans           &kp LANG1      &kp UP           &kp RS(RC(TAB))    &kp RC(TAB)         &kp F12 
-                                                    &kp LEFT              &kp DOWN                &kp RIGHT                                              &kp LEFT       &kp DOWN         &kp RIGHT
+                &kp MINUS  &kp N7  &kp N8  &kp N9  &kp LS(SEMICOLON)  &kp RS(N6)  &kp RS(N7)  &kp RS(N2)  &kp RS(N8)  &kp RS(N9)
+                &kp SLASH  &kp N4  &kp N5  &kp N6  &kp LS(SQT)  &kp RS(N1)  &kp LEFT_BRACKET  &kp RS(N3)  &kp RS(N4)  &kp RS(N5)
+                &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &kp RIGHT_BRACKET  &kp NON_US_HASH  &kp RS(RIGHT_BRACKET)  &kp RS(NON_US_HASH)  &kp INT1
+                &kp EQUAL  &kp LS(EQUAL)  &kp LS(MINUS)  &kp LA(UP)  &kp LC(KP_MINUS)  &kp LC(KP_PLUS)  &kp DELETE  &kp ESC  &trans  &trans  &kp RC(N0)  &kp LS(INT3)
+                &kp LA(LEFT)  &kp LA(DOWN)  &kp LA(RIGHT)  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_vol>;
         };
 
         layer_3 {
-            display-name = "Mark Layer";
+            display-name = "Arrow Layer";
             bindings = <
-                &kp LS(LG(N4))   &kp F4             &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS   &none                                                  &kp TILDE      &kp EXCLAMATION  &kp AT_SIGN        &kp HASH            &kp DOLLAR
-                &rmacro 0        &kp F5             &kp LEFT_BRACKET      &kp RIGHT_BRACKET       &none                                                  &kp GRAVE      &kp UNDER        &kp SINGLE_QUOTE   &kp DOUBLE_QUOTES   &kp BACKSLASH
-                &kp KP_NUMLOCK   &kp F11            &kp LEFT_BRACE        &kp RIGHT_BRACE         &none                                                  &kp PIPE       &kp PERCENT      &kp CARET          &kp AMPERSAND       &kp ASTERISK
-                &trans           &trans             &kp NUMBER_0          &trans                  &kp SPACE         &trans              &trans           &kp ENTER      &trans           &none              &none               &kp F12 
-                                                    &trans                &trans                  &trans                                                 &trans         &trans           &trans
+                &kp LG(HOME)  &kp LC(PAGE_UP)  &kp LC(TAB)  &kp LC(PAGE_DOWN)  &kp LC(W)  &kp RC(A)  &kp RC(F)  &kp RC(L)  &kp RC(H)  &kp RC(N)
+                &kp HOME  &kp LG(LS(LEFT))  &kp LS(LC(C))  &kp LG(LS(RIGHT))  &kp END  &kp RS(INS)  &kp RC(INS)  &kp RC(S)  &kp RC(Z)  &kp RS(RC(N))
+                &kp LC(T)  &kp LC(J)  &kp LC(E)  &kp LC(R)  &kp LS(LC(T))  &kp RS(RC(V))  &kp RC(X)  &kp RC(K)  &kp RC(Y)  &kp RC(D)
+                &kp LG(LS(V))  &kp INS  &kp LC(G)  &kp UP  &kp LC(HOME)  &kp LC(END)  &kp RS(PSCRN)  &kp RC(I)  &trans  &trans  &kp LA(LC(PSCRN))  &kp RC(PSCRN)
+                &kp LEFT  &kp DOWN  &kp RIGHT  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_trans &rsr_trans>;
         };
@@ -228,37 +215,35 @@
         layer_4 {
             display-name = "Device Layer";
             bindings = <
-                &none            &none              &none                 &none                   &bt_hold BT_CLR_CMD 0                                      &bt BT_SEL 0   &bt BT_SEL 1     &bt BT_SEL 2       &bt BT_SEL 3        &bt BT_SEL 4
-                &none            &none              &none                 &none                   &none                                                  &none          &none            &none              &none               &none
-                &sys_reset       &none              &none                 &none                   &none                                                  &none          &none            &none              &none               &sys_reset
-                &bootloader      &bt_hold BT_CLR_ALL_CMD 0 &none                &none                   &none             &none               &studio_unlock   &none          &none            &none              &none               &bootloader
-                                                    &trans                &trans                  &trans                                                 &trans         &trans           &trans
+                &none  &none  &none  &none  &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+                &none  &none  &none  &none  &none  &kp LC(F4)  &kp RS(RC(M))  &none  &none  &none
+                &sys_reset  &none  &none  &none  &none  &kp RC(W)  &kp RS(RC(O))  &none  &none  &sys_reset
+                &bootloader  &none  &none  &kp LG(LC(D))  &kp LS(SPACE)  &kp LS(CAPSLOCK)  &studio_unlock  &none  &none  &none  &none  &bootloader
+                &kp LG(LC(LEFT))  &kp LG(LC(F4))  &kp LG(LC(RIGHT))  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_5 {
-            status = "reserved";
-            display-name = "Blank Layer";
+            display-name = "Win Layer";
             bindings = <
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
-                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+                &kp LG(L)  &kp LG(D)  &kp LG(HOME)  &kp LG(R)  &kp LG(E)  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+                &kp LG(LS(S))  &kp LG(Z)  &kp LG(V)  &kp LS(F10)  &kp LG(LC(UP))  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+                &kp LG(X)  &kp LG(I)  &kp LG(DOT)  &kp LG(A)  &kp LG(N)  &kp F11  &kp F12  &kp RS(RC(N5))  &kp RS(RC(N1))  &kp RS(RC(N4))
+                &kp LA(F4)  &kp LG(LA(SPACE))  &kp LS(LC(ESC))  &kp LG(UP)  &kp LA(ENTER)  &kp LA(LC(TAB))  &kp RC(SEMICOLON)  &kp RC(SQT)  &trans  &trans  &kp RS(RC(N3))  &kp RS(RC(EQUAL))
+                &kp LG(LEFT)  &kp LG(DOWN)  &kp LG(RIGHT)  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_trans &rsr_trans>;
         };
 
         layer_6 {
-            status = "reserved";
-            display-name = "Blank Layer";
+            display-name = "Brank Layer";
             bindings = <
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans                                                 &trans       &trans           &trans             &trans              &trans
-                &trans           &trans             &trans                &trans                  &trans            &trans              &trans           &trans       &trans           &trans             &trans              &trans
-                                                    &trans                &trans                  &trans                                                 &trans       &trans           &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_trans &rsr_trans>;
         };

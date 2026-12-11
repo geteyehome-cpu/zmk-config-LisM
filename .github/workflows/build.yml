@@ -2,7 +2,7 @@ name: Build ZMK firmware
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, lism-custom-v2 ]
     tags-ignore:
       - 'v*' # リリース用タグはrelease.yml側でビルドするので重複を避ける
     paths:
