@@ -1,0 +1,20 @@
+/*
+ * The settings reset firmware erases only the storage partition it is built
+ * with. Without this it uses the board's 32 KB at 0xec000 and leaves the lower
+ * half of LisM's 64 KB storage (0xe4000) in place.
+ * Keep in step with the same blocks in boards/shields/lism/lism.dtsi.
+ */
+&flash0 {
+    partitions {
+        /delete-node/ partition@ec000;
+
+        storage_partition: partition@e4000 {
+            label = "Storage";
+            reg = <0x000e4000 0x00010000>;
+        };
+    };
+};
+
+&code_partition {
+    reg = <0x00027000 0x000bd000>;
+};

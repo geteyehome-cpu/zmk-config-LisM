@@ -25,4 +25,5 @@ include:
   # Reset
   - board: xiao_ble//zmk
     shield: settings_reset
+    snippet: lism-settings-reset
     artifact-name: lism-settings-reset
