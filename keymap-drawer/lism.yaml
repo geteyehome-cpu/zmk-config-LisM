@@ -42,7 +42,7 @@ layers:
   - ''
   - ''
   - $$mdi:apple-keyboard-command$$
-  - {t: Sft+INT1, h: Device Layer}
+  - '&lt_underscore 4 0'
   - '&msc 0xFF9C0000'
   - '&msc 0x0000FF9C'
   - '&msc 0x00640000'
@@ -128,7 +128,7 @@ layers:
   - NON US HASH
   - Sft+]
   - Sft+NON US HASH
-  - INT1
+  - '&key_backslash'
   - '='
   - Sft+=
   - Sft+-
@@ -140,7 +140,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - Ctl+0
-  - Sft+INT3
+  - '&key_pipe'
   - Alt+$$mdi:arrow-left-bold$$
   - Alt+$$mdi:arrow-down-bold$$
   - Alt+$$mdi:arrow-right-bold$$
@@ -360,7 +360,7 @@ combos:
   k: Sft+Ctl+6
   l: [Win Layer]
 - p: [7, 8]
-  k: Sft+Ctl+INT1
+  k: '&key_cs_underscore'
   l: [Win Layer]
 - p: [5, 6]
   k: VOL UP
