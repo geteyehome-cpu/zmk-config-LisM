@@ -2,7 +2,7 @@ name: Build ZMK firmware
 on:
   workflow_dispatch:
   push:
-    branches: [ main, laptop2-ble ]
+    branches: [ main, laptop2-ble, fix-reboot-loop ]
     tags-ignore:
       - 'v*' # リリース用タグはrelease.yml側でビルドするので重複を避ける
     paths:
