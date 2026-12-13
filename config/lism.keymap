@@ -85,7 +85,7 @@
         combo_5 {
             display-name = "Ctrl + Shift  + _";
             key-positions = <7 8>;
-            bindings = <&kp RS(RC(INT1))>;
+            bindings = <&key_cs_underscore>;
             layers = <5>;
         };
 
@@ -126,6 +126,67 @@
     };
 
     behaviors {
+
+        /*
+         * JIS keys that ZMK Studio does not take as a key code (INT1 / INT3 are above 0x67).
+         * A behavior without parameters passes Studio's check, so 4mple Keeb Studio can place,
+         * back up and restore these. original_key_press sends the code as written, also when
+         * US/JIS or the Ctrl swap is on.
+         */
+        key_underscore: key_underscore {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Key _";
+            wait-ms = <0>;
+            bindings
+                = <&macro_press &original_key_press RS(INT1)>
+                , <&macro_pause_for_release>
+                , <&macro_release &original_key_press RS(INT1)>;
+        };
+
+        key_backslash: key_backslash {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Key Backslash";
+            wait-ms = <0>;
+            bindings
+                = <&macro_press &original_key_press INT1>
+                , <&macro_pause_for_release>
+                , <&macro_release &original_key_press INT1>;
+        };
+
+        key_pipe: key_pipe {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Key Pipe";
+            wait-ms = <0>;
+            bindings
+                = <&macro_press &original_key_press LS(INT3)>
+                , <&macro_pause_for_release>
+                , <&macro_release &original_key_press LS(INT3)>;
+        };
+
+        key_cs_underscore: key_cs_underscore {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Ctrl+Shift+_";
+            wait-ms = <0>;
+            bindings
+                = <&macro_press &original_key_press RS(RC(INT1))>
+                , <&macro_pause_for_release>
+                , <&macro_release &original_key_press RS(RC(INT1))>;
+        };
+
+        /* Tap: _ / hold: layer. The same timing as &lt. */
+        lt_underscore: lt_underscore {
+            compatible = "zmk,behavior-runtime-hold-tap";
+            #binding-cells = <2>;
+            display-name = "Underscore or Layer";
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <300>;
+            bindings = <&mo>, <&key_underscore>;
+        };
 
         /*
          * Clearing BLE registrations only on a 1-second hold (a short press does nothing), so it is
@@ -177,7 +238,7 @@
                 &kp Q  &lt 5 W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 3 I  &lt 2 O  &kp P
                 &lt 1 A  &kp S  &mt LSHIFT D  &mt LALT F  &mt LCTRL G  &mt RCTRL H  &mt RALT J  &mt RSHIFT K  &lt 1 L  &kp MINUS
                 &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH
-                &lt 4 TAB  &kp SQT  &kp SEMICOLON  &msc 0x00000064  &lt 2 SPACE  &lt 3 GRAVE  &kp BACKSPACE  &lt 5 ENTER  &none  &none  &kp RGUI  &lt 4 RS(INT1)
+                &lt 4 TAB  &kp SQT  &kp SEMICOLON  &msc 0x00000064  &lt 2 SPACE  &lt 3 GRAVE  &kp BACKSPACE  &lt 5 ENTER  &none  &none  &kp RGUI  &lt_underscore 4 0
                 &msc 0xFF9C0000  &msc 0x0000FF9C  &msc 0x00640000  &none  &none  &none
             >;
             sensor-bindings = <&rsr_scrl &rsr_scrl>;
@@ -200,8 +261,8 @@
             bindings = <
                 &kp MINUS  &kp N7  &kp N8  &kp N9  &kp LS(SEMICOLON)  &kp RS(N6)  &kp RS(N7)  &kp RS(N2)  &kp RS(N8)  &kp RS(N9)
                 &kp SLASH  &kp N4  &kp N5  &kp N6  &kp LS(SQT)  &kp RS(N1)  &kp LEFT_BRACKET  &kp RS(N3)  &kp RS(N4)  &kp RS(N5)
-                &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &kp RIGHT_BRACKET  &kp NON_US_HASH  &kp RS(RIGHT_BRACKET)  &kp RS(NON_US_HASH)  &kp INT1
-                &kp EQUAL  &kp LS(EQUAL)  &kp LS(MINUS)  &kp LA(UP)  &kp LC(KP_MINUS)  &kp LC(KP_PLUS)  &kp DELETE  &kp ESC  &trans  &trans  &kp RC(N0)  &kp LS(INT3)
+                &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &kp RIGHT_BRACKET  &kp NON_US_HASH  &kp RS(RIGHT_BRACKET)  &kp RS(NON_US_HASH)  &key_backslash
+                &kp EQUAL  &kp LS(EQUAL)  &kp LS(MINUS)  &kp LA(UP)  &kp LC(KP_MINUS)  &kp LC(KP_PLUS)  &kp DELETE  &kp ESC  &trans  &trans  &kp RC(N0)  &key_pipe
                 &kp LA(LEFT)  &kp LA(DOWN)  &kp LA(RIGHT)  &trans  &trans  &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_vol>;
